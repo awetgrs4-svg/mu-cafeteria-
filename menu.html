@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Habeshan Coffee House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">☕</span>
+      <span>Habeshan<br><strong>Coffee House</strong></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a class="active" href="menu.html">Menu</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <p class="eyebrow">Something delicious</p>
+      <h1>Explore our menu</h1>
+      <p>A curated selection of freshly brewed drinks and light bites for your break.</p>
+      <div class="filter-bar" role="group" aria-label="Filter menu categories">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="drinks">Drinks</button>
+        <button class="filter-btn" data-filter="snacks">Snacks &amp; Bites</button>
+      </div>
+    </section>
+
+    <section class="section menu-section" data-category="drinks">
+      <div class="section-heading">
+        <p class="eyebrow">Drinks</p>
+        <h2>Warm up or cool down</h2>
+        <p>Menu items and prices below are illustrative examples for this student project.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-emoji">☕</div>
+          <div>
+            <h3>Ethiopian Coffee <span class="badge">Signature</span></h3>
+            <p>Freshly roasted and prepared in the traditional style.</p>
+          </div>
+          <strong>ETB 35</strong>
+        </article>
+        <article class="menu-card">
+          <div class="menu-emoji">🍵</div>
+          <div>
+            <h3>Tea</h3>
+            <p>A comforting, aromatic cup of hot tea.</p>
+          </div>
+          <strong>ETB 25</strong>
+        </article>
+        <article class="menu-card">
+          <div class="menu-emoji">🥛</div>
+          <div>
+            <h3>Milk</h3>
+            <p>Warm or chilled—a simple, classic favorite.</p>
+          </div>
+          <strong>ETB 30</strong>
+        </article>
+        <article class="menu-card">
+          <div class="menu-emoji">🧃</div>
+          <div>
+            <h3>Fresh Juice</h3>
+            <p>A vibrant, fruity drink for a refreshing break.</p>
+          </div>
+          <strong>ETB 50</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="section soft-section menu-section" data-category="snacks">
+      <div class="section-heading">
+        <p class="eyebrow">Snacks and bites</p>
+        <h2>A delicious pairing for your cup</h2>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-emoji">🥪</div>
+          <div>
+            <h3>Sandwich <span class="badge">Popular</span></h3>
+            <p>A freshly prepared, satisfying light meal.</p>
+          </div>
+          <strong>ETB 70</strong>
+        </article>
+        <article class="menu-card">
+          <div class="menu-emoji">🥐</div>
+          <div>
+            <h3>Pastry</h3>
+            <p>A delicate, flaky baked treat.</p>
+          </div>
+          <strong>ETB 40</strong>
+        </article>
+        <article class="menu-card">
+          <div class="menu-emoji">🍰</div>
+          <div>
+            <h3>Cake Slice</h3>
+            <p>A rich, sweet slice to enjoy alongside your coffee.</p>
+          </div>
+          <strong>ETB 55</strong>
+        </article>
+        <article class="menu-card">
+          <div class="menu-emoji">🍪</div>
+          <div>
+            <h3>Cookies</h3>
+            <p>A crisp little snack to enjoy anytime.</p>
+          </div>
+          <strong>ETB 20</strong>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand footer-brand" href="index.html">☕ Habeshan Coffee House</a>
+      <p>A warm place to pause, savor, and connect.</p>
+    </div>
+    <div class="student-info">
+      <strong>Student Information</strong>
+      <span>Full Name: Ephrem Gebremariam</span>
+      <span>Student ID: ugr/194853/17</span>
+      <span>Section: Section 1</span>
+    </div>
+    <p class="copyright">© 2026 Habeshan Coffee House. Student website project.</p>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.menu-section');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        sections.forEach(sec => {
+          sec.style.display = (filter === 'all' || sec.dataset.category === filter) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
